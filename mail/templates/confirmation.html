@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  EventHub Pro — mail/templates/confirmation.html            ║
+  ║  Template email de confirmation d'inscription               ║
+  ║  ENSA Marrakech — Examen PHP Avancé                         ║
+  ╚══════════════════════════════════════════════════════════════╝
+
+  STATUT : ✅ COMPLET
+
+  PLACEHOLDERS à remplacer côté PHP avec str_replace() :
+    {{PARTICIPANT_NAME}}   → nom du participant
+    {{EVENT_TITLE}}        → titre de l'événement
+    {{EVENT_DATE}}         → date formatée (ex: Lundi 20 septembre 2025 à 09h00)
+    {{EVENT_LOCATION}}     → lieu de l'événement
+    {{TICKET_LINK}}        → URL du ticket PDF
+    {{UNSUBSCRIBE_LINK}}   → URL de désinscription avec token
+    {{YEAR}}               → année courante
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>Confirmation d'inscription — {{EVENT_TITLE}}</title>
+  <style>
+    /* Style général */
+    body        { margin:0; padding:0; background:#f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .wrapper    { max-width:600px; margin:32px auto; background:#ffffff;
+                  border-radius:16px; overflow:hidden;
+                  box-shadow:0 8px 32px rgba(0,0,0,.08); }
+    
+    /* En-tête */
+    .header     { background: linear-gradient(135deg, #0f1f3d 0%, #1e3a5f 100%);
+                  padding:32px 40px; text-align:center; }
+    .header h1  { color:#f59e0b; font-size:24px; margin:0 0 8px; letter-spacing:-0.5px; }
+    .header p   { color:rgba(255,255,255,.7); font-size:13px; margin:0; }
+    .header .logo-icon { font-size:48px; margin-bottom:12px; }
+    
+    /* Corps */
+    .body       { padding:36px 40px; }
+    .greeting   { font-size:20px; font-weight:bold; color:#0f1f3d; margin-bottom:8px; }
+    .intro      { color:#475569; font-size:15px; line-height:1.6; margin-bottom:24px; }
+    
+    /* Carte événement */
+    .event-card { background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+                  border:1px solid #e2e8f0; border-radius:16px;
+                  padding:24px; margin-bottom:28px; }
+    .event-card h2  { color:#0f1f3d; font-size:18px; margin:0 0 16px;
+                      border-left: 3px solid #f59e0b; padding-left: 12px; }
+    .event-card .row { display:flex; align-items:center; gap:12px;
+                       margin-bottom:10px; font-size:14px; color:#475569; }
+    .event-card .icon { font-size:18px; min-width:24px; text-align:center; }
+    
+    /* Boutons */
+    .btn        { display:inline-block; padding:14px 32px; border-radius:12px;
+                  background:#2563eb; color:#ffffff !important;
+                  text-decoration:none; font-weight:bold; font-size:15px;
+                  text-align:center; transition:all 0.2s ease; }
+    .btn:hover  { background:#1d4ed8; transform:translateY(-1px); }
+    .btn-wrap   { text-align:center; margin:28px 0; }
+    .btn-secondary { background:#6B7280; }
+    .btn-secondary:hover { background:#4b5563; }
+    .btn-small  { background:transparent; color:#6B7280; padding:8px 16px; 
+                  font-size:13px; text-decoration:underline; }
+    
+    /* Boîtes d'information */
+    .info-box   { background:#fef3c7; border-left:4px solid #f59e0b;
+                  border-radius:12px; padding:16px 20px;
+                  font-size:13px; color:#92400e; margin-bottom:24px; }
+    .success-box { background:#dcfce7; border-left:4px solid #22c55e;
+                  border-radius:12px; padding:16px 20px;
+                  font-size:13px; color:#166534; margin-bottom:24px; }
+    
+    /* Séparateur */
+    hr          { border:none; border-top:1px solid #e2e8f0; margin:24px 0; }
+    
+    /* Pied de page */
+    .footer     { background:#f8fafc; border-top:1px solid #e2e8f0;
+                  padding:20px 40px; text-align:center; }
+    .footer p   { color:#94a3b8; font-size:12px; margin:6px 0; }
+    .footer a   { color:#2563eb; text-decoration:none; }
+    
+    /* Responsive */
+    @media (max-width: 480px) {
+      .wrapper { margin:16px; border-radius:12px; }
+      .body { padding:24px 20px; }
+      .header { padding:24px 20px; }
+      .event-card { padding:16px; }
+      .btn { display:block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- En-tête -->
+    <div class="header">
+      <div class="logo-icon">🎫</div>
+      <h1>EventHub Pro</h1>
+      <p>ENSA Marrakech — Université Cadi Ayyad</p>
+    </div>
+
+    <!-- Corps -->
+    <div class="body">
+
+      <p class="greeting">Bonjour {{PARTICIPANT_NAME}} 👋</p>
+      
+      <div class="success-box">
+        ✅ <strong>Inscription confirmée !</strong><br>
+        Nous avons bien enregistré votre participation à l'événement ci-dessous.
+      </div>
+
+      <!-- Détails de l'événement -->
+      <div class="event-card">
+        <h2>📌 {{EVENT_TITLE}}</h2>
+        <div class="row">
+          <span class="icon">📅</span>
+          <span><strong>Date & heure :</strong> {{EVENT_DATE}}</span>
+        </div>
+        <div class="row">
+          <span class="icon">📍</span>
+          <span><strong>Lieu :</strong> {{EVENT_LOCATION}}</span>
+        </div>
+      </div>
+
+      <!-- Bouton ticket -->
+      <div class="btn-wrap">
+        <a href="{{TICKET_LINK}}" class="btn">🎫 Télécharger mon ticket PDF</a>
+      </div>
+
+      <!-- Rappel QR Code -->
+      <div class="info-box">
+        💡 <strong>À conserver précieusement :</strong> Votre ticket contient un QR code unique.
+        Présentez-le à l'entrée (version imprimée ou sur votre smartphone) pour un accès rapide.
+      </div>
+
+      <hr />
+
+      <!-- Désinscription -->
+      <div style="text-align: center; margin: 20px 0;">
+        <p style="font-size:13px; color:#64748b; margin-bottom:12px;">
+          ⚠️ <strong>Changement de planning ?</strong><br>
+          Vous pouvez libérer votre place pour d'autres participants :
+        </p>
+        <a href="{{UNSUBSCRIBE_LINK}}" style="color:#dc2626; font-size:13px; text-decoration:underline;">
+          ❌ Me désinscrire de cet événement
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Pied de page -->
+    <div class="footer">
+      <p>© {{YEAR}} EventHub Pro — ENSA Marrakech</p>
+      <p>Plateforme intelligente de gestion d'événements</p>
+      <p style="font-size:10px; margin-top:10px;">
+        Cet email a été envoyé automatiquement, merci de ne pas y répondre.
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>
